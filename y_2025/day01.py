@@ -18,10 +18,13 @@ from pydantic.dataclasses import dataclass
 
 from common.aoc import AoCDay
 
+_SIGN = {"L": -1, "R": 1}
+START = 50  # the dial starts pointing at 50
+
 
 @dataclass
 class Rotation:
-    direction: str
+    sign: int  # -1 for L, +1 for R
     degrees: int
 
 
@@ -31,38 +34,33 @@ class Row:
     processed: Optional[Rotation] = None
 
     def __post_init__(self) -> None:
-        self.processed = Rotation(*(self.original[0], int(self.original[1:])))
+        self.processed = Rotation(_SIGN[self.original[0]], int(self.original[1:]))
 
 
 class Day(AoCDay):
     def __init__(self, test=0):
         super().__init__(__name__, test)
-        self.__dir = {"L": -1, "R": 1}
 
     def _preprocess_input(self):
-        self.__input_data = [Row(i) for j in self._input_data for i in j]
+        self.__input_data = [Row(line) for chunk in self._input_data for line in chunk]
 
     def _calculate_1(self):
         result = 0
-        dial = 50
-        for x in self.__input_data:
-            dial = (
-                dial + self.__dir[x.processed.direction] * x.processed.degrees
-            ) % 100
+        dial = START
+        for rot in (row.processed for row in self.__input_data):
+            dial = (dial + rot.sign * rot.degrees) % 100
             if dial == 0:
                 result += 1
         return result
 
     def _calculate_2(self):
-        """Uses brute force after capping the number of rotations"""
+        """Count full 0-crossings directly, then step the remaining clicks."""
         result = 0
-        dial = 50
-        for x in self.__input_data:
-            times = x.processed.degrees // 100
-            result += times
-            for _ in range(0, x.processed.degrees % 100):
-                dial += self.__dir[x.processed.direction]
-                dial %= 100
+        dial = START
+        for rot in (row.processed for row in self.__input_data):
+            result += rot.degrees // 100
+            for _ in range(rot.degrees % 100):
+                dial = (dial + rot.sign) % 100
                 if dial == 0:
                     result += 1
         return result
