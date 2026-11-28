@@ -1,3 +1,16 @@
+"""Day 7: Laboratories.
+
+A beam starts at ``S`` on the top row and travels downward through a grid; a ``^``
+splitter sends the beam diagonally into the two cells below-left and below-right.
+- Part 1: count the total number of splits.
+- Part 2: count how many distinct timelines (paths) the beam can end up on.
+
+Approach: Part 1 advances a set of beam positions row by row, incrementing the
+count at every ``^`` hit. Part 2 is a memoized (``lru_cache``) recursion that
+counts the paths from the source to the bottom, branching into two at each
+splitter.
+"""
+
 from functools import lru_cache
 
 from common.aoc import AoCDay

@@ -1,3 +1,17 @@
+"""Day 2: Gift Shop.
+
+The input is a single line of comma-separated integer ID ranges (``start-end``).
+An ID is "invalid" when its digits are some shorter block repeated.
+- Part 1: sum the invalid IDs whose digits are a block repeated exactly twice
+  (e.g. 55, 6464).
+- Part 2: sum the invalid IDs whose digits are a block repeated two or more times
+  (e.g. 555, 123123).
+
+Approach: iterate every integer in every range. Part 1 checks even-length numbers
+whose two halves are equal. Part 2 tries each prefix length that divides the digit
+count and checks whether repeating that prefix reproduces the whole number.
+"""
+
 from typing import Optional
 
 from pydantic.dataclasses import dataclass

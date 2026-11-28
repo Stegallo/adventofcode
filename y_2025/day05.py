@@ -1,3 +1,16 @@
+"""Day 5: Cafeteria.
+
+The input is a list of integer ID ranges (``begin-end``) followed by a list of
+ingredient IDs.
+- Part 1: count how many of the listed ingredient IDs fall inside at least one
+  range.
+- Part 2: count how many distinct IDs are covered by the union of all ranges.
+
+Approach: Part 1 tests each ingredient against every range. Part 2 sorts the
+ranges and merges overlapping/adjacent intervals, summing the size of each merged
+interval.
+"""
+
 from typing import Optional
 
 from pydantic.dataclasses import dataclass

@@ -1,3 +1,17 @@
+"""Day 1: Secret Entrance.
+
+A dial numbered 0-99 (wrapping) starts at 50; the input is a list of L/R
+rotations, each with a click distance.
+- Part 1: count how many rotations leave the dial pointing at 0.
+- Part 2: count every click that lands on 0, including those passed through in
+  the middle of a rotation.
+
+Approach: keep the dial position modulo 100. Part 1 applies each rotation with a
+single modulo and checks for 0. Part 2 adds ``degrees // 100`` whole loops (each
+crosses 0 once) and then steps the remaining ``degrees % 100`` clicks one at a
+time, counting each landing on 0.
+"""
+
 from typing import Optional
 
 from pydantic.dataclasses import dataclass

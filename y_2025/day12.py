@@ -1,3 +1,18 @@
+"""Day 12: Christmas Tree Farm.
+
+Present shapes (grids of ``#``) must be packed into regions of a given size; each
+region lists how many of each present it must hold.
+- Part 1: count how many regions can fit all of their listed presents.
+- Part 2: the Advent of Code finale -- a free star with nothing to compute.
+
+Approach: ``_preprocess_input`` parses the present shapes (``Gift``) and the
+regions with their per-present counts (``Region``).
+
+NOTE: ``_calculate_1`` is unfinished -- it only checks present area against region
+area (necessary but not sufficient; real packing is required) and returns 0. The
+puzzle's example answer for part 1 is 2.
+"""
+
 from typing import Optional
 
 from pydantic.dataclasses import dataclass

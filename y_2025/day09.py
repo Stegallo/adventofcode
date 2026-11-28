@@ -1,3 +1,18 @@
+"""Day 9: Movie Theater.
+
+Red tiles are given as X,Y coordinates. Using two tiles as opposite corners of an
+axis-aligned rectangle, find the largest rectangle area (counting tiles, i.e.
+``(|dx| + 1) * (|dy| + 1)``).
+- Part 1: any two red tiles may be the corners.
+- Part 2: the rectangle may only cover red and green tiles, where green tiles are
+  the ones enclosed by the red outline.
+
+Approach: Part 1 brute-forces every pair of red tiles and keeps the maximum area.
+Part 2 rasterises the tiles onto a compressed grid, flood-marks the outside region
+(``0``) by ray casting from the borders, and then accepts only candidate
+rectangles whose interior contains no outside cell.
+"""
+
 from typing import Optional
 
 from pydantic.dataclasses import dataclass

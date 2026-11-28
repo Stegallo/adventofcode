@@ -1,3 +1,20 @@
+"""Day 11: Reactor.
+
+A directed graph of devices; each line ``node: a b c`` lists a node's successors.
+- Part 1: count the distinct paths from ``you`` to ``out``.
+- Part 2: count the paths from ``svr`` to ``out`` that visit both ``dac`` and
+  ``fft`` (in any order).
+
+Approach: Part 1 is a recursive descent that sums the paths to ``out`` from each
+successor. Part 2 counts constrained paths by multiplying segment counts over the
+two visit orders:
+``p(svr->dac)*p(dac->fft)*p(fft->out) + p(svr->fft)*p(fft->dac)*p(dac->out)``,
+with the per-segment path counts memoized (``lru_cache`` over a ``frozendict``
+graph).
+
+Note: parts 1 and 2 use different example inputs in the puzzle.
+"""
+
 from functools import lru_cache
 from typing import Optional
 
