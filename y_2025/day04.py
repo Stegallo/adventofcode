@@ -1,3 +1,17 @@
+"""Day 4: Printing Department.
+
+A grid marks paper-roll locations with ``@`` (``.`` is empty). A roll is
+"accessible" to a forklift when at most 3 of its 8 neighbours are also rolls.
+- Part 1: count the accessible rolls.
+- Part 2: repeatedly remove every accessible roll and repeat until none remain;
+  report the total number removed.
+
+Approach: both parts use the 8-cell neighbourhood (``Point.crown``). Part 1 counts
+``@`` cells with <= 3 ``@`` neighbours. Part 2 sweeps the grid in passes, marking
+all currently-accessible rolls as removed (``x``) each pass, until a pass removes
+nothing.
+"""
+
 from common.aoc import AoCDay
 from common.grid import Grid
 

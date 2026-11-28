@@ -1,3 +1,18 @@
+"""Day 8: Playground.
+
+Junction boxes are points in 3D space; connecting two boxes merges their circuits.
+Connections are made in order of increasing straight-line distance.
+- Part 1: after the N closest connections (10 for the example, 1000 for the real
+  input), multiply the sizes of the three largest circuits.
+- Part 2: keep connecting until every box is in one circuit; multiply the X
+  coordinates of the last pair connected.
+
+Approach: compute squared distances for all pairs, sort ascending, and union boxes
+with a group/belonging map (union-find-style). Part 1 stops after N merges and
+multiplies the top-3 component sizes. Part 2 stops as soon as a single component
+contains every box and returns the product of that final pair's X coordinates.
+"""
+
 from math import dist
 from typing import Optional
 

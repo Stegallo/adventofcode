@@ -1,3 +1,18 @@
+"""Day 3: Lobby.
+
+Each line is a "bank" -- a string of single digits. From each bank you pick an
+ordered subsequence of digits to form the largest possible number, then sum those
+numbers across all banks.
+- Part 1: pick 2 digits per bank (largest 2-digit number).
+- Part 2: pick 12 digits per bank (largest 12-digit number).
+
+Approach: Part 1 scans every ordered pair of positions and keeps the maximum
+``10*a + b``. Part 2 keeps a 12-digit window (seeded with the last 12 digits) and,
+scanning the remaining digits from right to left, bubbles each digit forward while
+it beats its neighbour -- yielding the largest length-12 subsequence that
+preserves order.
+"""
+
 from typing import Optional
 
 from pydantic.dataclasses import dataclass

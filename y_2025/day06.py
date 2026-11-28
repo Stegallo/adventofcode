@@ -1,3 +1,19 @@
+"""Day 6: Trash Compactor.
+
+A worksheet of columns of numbers with an operator (``+`` or ``*``) at the bottom
+of each column; each column is one problem and the answer is the grand total of
+all problems.
+- Part 1: numbers are read across rows, one operand per row within a column.
+- Part 2: the worksheet is read vertically -- each problem spans several grid
+  columns (digits stacked into multi-digit operands), blocks separated by columns
+  of spaces, with the operator on the bottom row.
+
+Approach: Part 1 takes the last row as the operator for each column and folds the
+column with ``sum``/``prod``. Part 2 walks the grid column by column, accumulating
+a running result per block (reset when a new operator appears) and closing the
+block at a blank column.
+"""
+
 from math import prod
 from typing import Optional
 

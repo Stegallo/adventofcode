@@ -1,3 +1,20 @@
+"""Day 10: Factory.
+
+Each machine has a set of buttons; pressing a button toggles a subset of indicator
+lights (part 1) or adds to a set of joltage counters (part 2). Find the fewest
+button presses to reach each machine's target, summed over all machines.
+- Part 1: binary indicator lights that buttons toggle to match a target pattern.
+- Part 2: integer joltage counters that buttons increment to match target levels.
+
+Approach: Part 2 models each machine as an integer linear program -- minimise the
+total presses (a non-negative integer press count per button) subject to the
+buttons' contribution matrix equalling the target joltages -- solved with
+``scipy.optimize.linprog``.
+
+NOTE: ``_calculate_1`` is unfinished (it returns 0); the intended BFS over light
+toggles is left as dead code. The puzzle's example answer for part 1 is 7.
+"""
+
 from math import inf
 from typing import Optional
 
