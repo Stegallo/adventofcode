@@ -1,18 +1,26 @@
-"""Day 1."""
+"""Day 1: Dusty Shed.
 
+The input is a list of container ID numbers.
+- Part 1: multiply together the three IDs that appear most often.
+- Part 2: multiply together the three IDs that appear least often.
+
+Approach: count ID frequencies with ``collections.Counter`` once, then take the
+product of the values from the top three / bottom three of ``most_common()``.
+"""
+
+from collections import Counter
+from math import prod
 from typing import Optional
 
 from pydantic.dataclasses import dataclass
 
 from common.aoc import AoCDay
 
-from collections import Counter
-from math import prod
 
 @dataclass
 class Row:
     original: str
-    processed: Optional[str] = None
+    processed: Optional[int] = None
 
     def __post_init__(self) -> None:
         self.processed = int(self.original)
@@ -24,21 +32,12 @@ class Day(AoCDay):
 
     def _preprocess_input(self):
         self.__input_data = [Row(line) for line in self._input_data[0]]
-        # for label, expr in (
-        #     ("self._input_data", lambda: self._input_data),
-        #     ("len(self._input_data)", lambda: len(self._input_data)),
-        #     ("len(self._input_data[0])", lambda: len(self._input_data[0])),
-        #     ("self.__input_data", lambda: self.__input_data),
-        # ):
-        #     try:
-        #         print(f"{label}={expr()!r}")
-        #     except Exception as e:  # noqa: BLE001 - debug only
-        #         print(f"{label}=<failed: {e}>")
+        self.__counts = Counter(row.processed for row in self.__input_data)
 
     def _calculate_1(self):
-        print((x[0] for x in Counter([x.processed for x in self.__input_data]).most_common(3)))
-        return prod((x[0] for x in Counter([x.processed for x in self.__input_data]).most_common(3)))
+        # product of the three most frequent IDs
+        return prod(value for value, _ in self.__counts.most_common(3))
 
     def _calculate_2(self):
-        print(Counter([x.processed for x in self.__input_data]).most_common()[-3:])
-        return  prod((x[0] for x in Counter([x.processed for x in self.__input_data]).most_common()[-3:]))
+        # product of the three least frequent IDs
+        return prod(value for value, _ in self.__counts.most_common()[-3:])
