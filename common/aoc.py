@@ -4,7 +4,7 @@ from abc import ABC, abstractmethod
 from datetime import datetime
 from typing import List
 
-from .get_file import pull_file
+from .get_file import pull_file, submit_answer
 
 
 class AoCDay(ABC):
@@ -111,6 +111,12 @@ def main():
     parser.add_argument("--year", type=int, help="year as a number")
     parser.add_argument("--day", type=int, help="day as a number")
     parser.add_argument("--test", type=int, help="test flag")
+    parser.add_argument(
+        "--submit",
+        type=int,
+        choices=(1, 2),
+        help="submit the computed answer for part 1 or 2 (real runs only)",
+    )
     args = parser.parse_args()
 
     try:
@@ -121,3 +127,11 @@ def main():
 
     day = getattr(module, "Day")(test=args.test)
     day.solve()
+
+    if args.submit:
+        if args.test:
+            print("refusing to --submit a --test run")
+            return
+        answer = (day._calculate_1 if args.submit == 1 else day._calculate_2)()
+        result = submit_answer(args.year, args.day, args.submit, answer)
+        print(f"submit part {args.submit} ({answer}): {result}")
