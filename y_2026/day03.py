@@ -1,19 +1,20 @@
-"""Day 3."""
+"""Day 3: Foggy Forest.
 
-from typing import Optional
+The map is a grid of trees (``#``) and ground (``.``). Count the squares whose
+four corners are all trees.
+- Part 1: only grid-aligned (axis-aligned) squares.
+- Part 2: squares at any rotation.
 
-from pydantic.dataclasses import dataclass
+Approach: collect the tree coordinates in a set.
+- Part 1: for each tree as the top-left corner and each side length, check the
+  other three corners.
+- Part 2: treat every ordered pair of trees as one edge of a square and rotate
+  that edge 90 degrees to find the other two corners; each square is found once
+  per directed edge, so divide the total by 4.
+"""
 
 from common.aoc import AoCDay
-
-
-@dataclass
-class Row:
-    original: str
-    processed: Optional[str] = None
-
-    def __post_init__(self) -> None:
-        self.processed = self.original
+from common.grid import Grid
 
 
 class Day(AoCDay):
@@ -21,22 +22,29 @@ class Day(AoCDay):
         super().__init__(__name__, test)
 
     def _preprocess_input(self):
-        self.__input_data = [Row(line) for line in self._input_data[0]]
-        # debug: print the input shape; each probe is isolated so one failure
-        # (e.g. empty/unexpected input) still lets the others print.
-        for label, expr in (
-            ("self._input_data", lambda: self._input_data),
-            ("len(self._input_data)", lambda: len(self._input_data)),
-            ("len(self._input_data[0])", lambda: len(self._input_data[0])),
-            ("self.__input_data", lambda: self.__input_data),
-        ):
-            try:
-                print(f"{label}={expr()!r}")
-            except Exception as e:  # noqa: BLE001 - debug only
-                print(f"{label}=<failed: {e}>")
+        grid = Grid.from_input(self._input_data)
+        self.side = grid.length
+        self.trees = {(p.x, p.y) for p, ch in grid.items() if ch == "#"}
 
     def _calculate_1(self):
-        return 0
+        trees = self.trees
+        count = 0
+        for x, y in trees:
+            for k in range(1, self.side):
+                corners = ((x + k, y), (x, y + k), (x + k, y + k))
+                if all(c in trees for c in corners):
+                    count += 1
+        return count
 
     def _calculate_2(self):
-        return 0
+        trees = self.trees
+        count = 0
+        for ax, ay in trees:
+            for bx, by in trees:
+                dx, dy = bx - ax, by - ay
+                if dx == 0 and dy == 0:
+                    continue
+                # rotate the edge (dx, dy) by 90 degrees -> (-dy, dx)
+                if (bx - dy, by + dx) in trees and (ax - dy, ay + dx) in trees:
+                    count += 1
+        return count // 4
