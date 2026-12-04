@@ -1,10 +1,41 @@
-"""Day 4."""
+"""Day 4: Perilous Pier.
+
+Each barcode is a string of colours (``roygbv``) with ``?`` marking illegible
+positions. A printer repeats a fixed instruction sequence to fill the barcode
+and charges one unit per instruction, so a barcode's cost is the length of the
+shortest repeating period that can reproduce its known colours.
+- Part 1: sum the cost of every barcode (one per line).
+- Part 2: the whole document is a single barcode -- strip the newlines and cost
+  the concatenation.
+
+Approach: a period ``p`` is feasible iff, grouping positions by ``pos % p``, no
+group holds two different known colours (``?`` is a wildcard). The cost is the
+smallest feasible ``p``.
+"""
 
 from typing import Optional
 
 from pydantic.dataclasses import dataclass
 
 from common.aoc import AoCDay
+
+
+def _feasible(barcode: str, period: int) -> bool:
+    """Whether some length-``period`` instruction can reproduce ``barcode``."""
+    locked: dict[int, str] = {}
+    for pos, colour in enumerate(barcode):
+        if colour == "?":
+            continue
+        residue = pos % period
+        if residue in locked and locked[residue] != colour:
+            return False
+        locked[residue] = colour
+    return True
+
+
+def cost(barcode: str) -> int:
+    """Shortest repeating period that can reproduce ``barcode``."""
+    return next((p for p in range(1, len(barcode) + 1) if _feasible(barcode, p)), 0)
 
 
 @dataclass
@@ -22,21 +53,10 @@ class Day(AoCDay):
 
     def _preprocess_input(self):
         self.__input_data = [Row(line) for line in self._input_data[0]]
-        # debug: print the input shape; each probe is isolated so one failure
-        # (e.g. empty/unexpected input) still lets the others print.
-        for label, expr in (
-            ("self._input_data", lambda: self._input_data),
-            ("len(self._input_data)", lambda: len(self._input_data)),
-            ("len(self._input_data[0])", lambda: len(self._input_data[0])),
-            ("self.__input_data", lambda: self.__input_data),
-        ):
-            try:
-                print(f"{label}={expr()!r}")
-            except Exception as e:  # noqa: BLE001 - debug only
-                print(f"{label}=<failed: {e}>")
 
     def _calculate_1(self):
-        return 0
+        return sum(cost(row.processed) for row in self.__input_data)
 
     def _calculate_2(self):
-        return 0
+        barcode = "".join(row.processed for row in self.__input_data)
+        return cost(barcode)
