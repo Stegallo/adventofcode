@@ -30,7 +30,6 @@ class Day(AoCDay):
     def _preprocess_input(self):
         # buttons look like "[9] [*9] [/2] [1->9] [oct] [bksp]"
         self.buttons = [b.strip("[]") for b in self._input_data[0][0].split()]
-        print(self.buttons)
 
     def _apply(self, value: int, button: str) -> int:
         """Apply one button press to the displayed ``value``."""
