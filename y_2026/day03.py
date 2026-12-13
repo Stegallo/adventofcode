@@ -27,6 +27,11 @@ class Day(AoCDay):
         self.trees = {(p.x, p.y) for p, ch in grid.items() if ch == "#"}
 
     def _calculate_1(self):
+        """Count axis-aligned squares with trees at all four corners.
+
+        Each square is counted exactly once, from its top-left corner: for that
+        corner try every side length ``k`` and check the other three corners.
+        """
         trees = self.trees
         count = 0
         for x, y in trees:
@@ -37,6 +42,21 @@ class Day(AoCDay):
         return count
 
     def _calculate_2(self):
+        """Count squares at any rotation with trees at all four corners.
+
+        Treat each ordered pair ``(a, b)`` as one directed edge of a square.
+        Turning the edge vector ``d = b - a`` by 90 degrees gives
+        ``rot = (-dy, dx)``, so the other two corners are ``a + rot`` and
+        ``b + rot``::
+
+            a ------> b        d   = b - a       (the edge we iterate over)
+            |         |        rot = (-dy, dx)   (d turned 90 degrees)
+            v         v        then test a+rot and b+rot are trees too
+          a+rot ---- b+rot
+
+        Every square has four directed edges that each reconstruct it this way,
+        so the running total is divided by 4.
+        """
         trees = self.trees
         count = 0
         for ax, ay in trees:
@@ -44,7 +64,6 @@ class Day(AoCDay):
                 dx, dy = bx - ax, by - ay
                 if dx == 0 and dy == 0:
                     continue
-                # rotate the edge (dx, dy) by 90 degrees -> (-dy, dx)
                 if (bx - dy, by + dx) in trees and (ax - dy, ay + dx) in trees:
                     count += 1
         return count // 4

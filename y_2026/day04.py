@@ -21,7 +21,19 @@ from common.aoc import AoCDay
 
 
 def _feasible(barcode: str, period: int) -> bool:
-    """Whether some length-``period`` instruction can reproduce ``barcode``."""
+    """Whether some length-``period`` instruction can reproduce ``barcode``.
+
+    A length-p instruction fills the barcode by repeating, so positions that
+    share the same ``pos % period`` must print the same colour (``?`` is a
+    wildcard that matches anything). Grouping by residue, period 2 over
+    ``"o??v???y"`` fails::
+
+        pos    0 1 2 3 4 5 6 7
+        res    0 1 0 1 0 1 0 1
+        col    o ? ? v ? ? ? y
+               residue 0: {o, ?, ?, ?}  ok
+               residue 1: {?, v, ?, y}  CLASH (v vs y)  -> infeasible
+    """
     locked: dict[int, str] = {}
     for pos, colour in enumerate(barcode):
         if colour == "?":
