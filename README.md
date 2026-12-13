@@ -14,7 +14,7 @@ for solutions in rust, refer to [rust repo][rustrepo]
 | 02 | [puzzle][202602p]</br>[✓][202602] | [puzzle][202502p]</br>[✓][202502] | [puzzle][202402p]</br>[✓][202402] | [puzzle][202302p]</br>[✓][202302] |  |  |  |  |  |  |  | [puzzle][201502p]</br>[✓][201502] |
 | 03 | [puzzle][202603p]</br>[✓][202603] | [puzzle][202503p]</br>[✓][202503] | [puzzle][202403p]</br>[✓][202403] | [puzzle][202303p]</br>[✓][202303] |  |  |  |  |  |  |  | [puzzle][201503p]</br>[✓][201503] |
 | 04 | [puzzle][202604p]</br>[✓][202604] | [puzzle][202504p]</br>[✓][202504] | [puzzle][202404p]</br>[✓][202404] | [puzzle][202304p]</br>[✓][202304] |  |  |  |  |  |  |  | [puzzle][201504p]</br>[✓][201504] |
-| 05 |  | [puzzle][202505p]</br>[✓][202505] | [puzzle][202405p]</br>[✓][202405] | [puzzle][202305p]</br>[✓][202305] |  |  |  |  |  |  |  | [puzzle][201505p]</br>[✓][201505] |
+| 05 | [puzzle][202605p]</br>[✓][202605] | [puzzle][202505p]</br>[✓][202505] | [puzzle][202405p]</br>[✓][202405] | [puzzle][202305p]</br>[✓][202305] |  |  |  |  |  |  |  | [puzzle][201505p]</br>[✓][201505] |
 | 06 |  | [puzzle][202506p]</br>[✓][202506] | [puzzle][202406p]</br>[✓][202406] | [puzzle][202306p]</br>[✓][202306] |  |  |  |  |  |  |  | [puzzle][201506p]</br>[✓][201506] |
 | 07 |  | [puzzle][202507p]</br>[✓][202507] | [puzzle][202407p]</br>[✓][202407] | [puzzle][202307p]</br>[✓][202307] |  |  |  |  |  |  |  | [puzzle][201507p]</br>[✓][201507] |
 | 08 |  | [puzzle][202508p]</br>[✓][202508] | [puzzle][202408p]</br>[✓][202408] | [puzzle][202308p]</br>[✓][202308] |  |  |  |  |  |  |  | [puzzle][201508p]</br>[✓][201508] |
@@ -109,6 +109,8 @@ for solutions in rust, refer to [rust repo][rustrepo]
 [202603p]: https://adventofcode.com/2026/day/3
 [202604]: https://github.com/Stegallo/adventofcode/blob/master/y_2026/day04.py
 [202604p]: https://adventofcode.com/2026/day/4
+[202605]: https://github.com/Stegallo/adventofcode/blob/master/y_2026/day05.py
+[202605p]: https://adventofcode.com/2026/day/5
 [202502]: https://github.com/Stegallo/adventofcode/blob/master/y_2025/day02.py
 [202502p]: https://adventofcode.com/2025/day/2
 [202503]: https://github.com/Stegallo/adventofcode/blob/master/y_2025/day03.py
