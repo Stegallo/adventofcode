@@ -28,41 +28,48 @@ class Range:
 @dataclass
 class Ranges:
     original: str
-    processed: Optional[str] = None
+    processed: Optional[Range] = None
 
     def __post_init__(self) -> None:
-        self.processed = Range(*self.original.split("-"))
+        # pydantic coerces the split strings to Range's int fields
+        self.processed = Range(*self.original.split("-"))  # type: ignore[arg-type]
 
 
+# Both parts brute-force every integer in every range (~2.6M numbers, ~1s on the
+# real input) -- fine for AoC, so kept for clarity. A faster alternative exists:
+#   Part 1: an invalid ID of length 2k is BB == B * (10**k + 1); for each range
+#     and half-length k the valid B form a contiguous interval, so they can be
+#     summed with the arithmetic-series formula -- no iteration (~4000x faster).
+#   Part 2: generate periodic numbers (block * repeats) instead of scanning, but
+#     dedup with a set (e.g. "111111" == "1"*6 == "11"*3 == "111"*2) before
+#     summing.
 class Day(AoCDay):
     def __init__(self, test=0):
         super().__init__(__name__, test)
 
     def _preprocess_input(self):
-        self.__input_data = [chunk for chunk in self._input_data[0][0].split(",")]
-        self.__input_data = [Ranges(j) for j in self.__input_data]
+        self.__input_data = [
+            Ranges(token) for token in self._input_data[0][0].split(",")
+        ]
 
     def _calculate_1(self):
         result = 0
-        for x in self.__input_data:
-            for y in range(x.processed.start, x.processed.end + 1):
-                if len(str(y)) % 2 == 0:
-                    left = str(y)[: len(str(y)) // 2]
-                    right = str(y)[len(str(y)) // 2 :]
-                    if left == right:
-                        result += int(y)
-
+        for rng in (row.processed for row in self.__input_data):
+            for num in range(rng.start, rng.end + 1):
+                s = str(num)
+                n = len(s)
+                if n % 2 == 0 and s[: n // 2] == s[n // 2 :]:
+                    result += num
         return result
 
     def _calculate_2(self):
         result = 0
-        for x in self.__input_data:
-            for y in range(x.processed.start, x.processed.end + 1):
-                for y_len in range(1, len(str(y))):
-                    subs = str(y)[0:y_len]
-                    if len(str(y)) % len(subs) == 0:
-                        times = len(str(y)) // len(subs)
-                        if subs * times == str(y):
-                            result += int(y)
-                            break
+        for rng in (row.processed for row in self.__input_data):
+            for num in range(rng.start, rng.end + 1):
+                s = str(num)
+                n = len(s)
+                for block_len in range(1, n):
+                    if n % block_len == 0 and s[:block_len] * (n // block_len) == s:
+                        result += num
+                        break
         return result
