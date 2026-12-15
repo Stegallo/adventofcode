@@ -1,3 +1,49 @@
+"""Grid / Point / Direction / Cursor helpers for grid-based puzzles.
+
+Known issues / TODO (from a design review -- address incrementally; several touch
+every day that already imports this module, so change carefully and re-run the
+existing solutions when doing so):
+
+Correctness
+- [FIXED] Cursor.__hash__ hashed bound methods instead of values, so equal
+  cursors got different hashes and broke set/dict membership.
+- Cursor.p_left() is a stub (returns self.pos, no movement); move_left() turns
+  but does not move. Implement properly or remove.
+- from_input() is fragile: it shadows the builtin ``input``, leaks the loop
+  variables ``c``/``i`` into the return value (NameError on empty input), assumes
+  a single rectangular chunk, and does no validation. Rewrite and add bounds
+  checks / an in_bounds() helper.
+
+Coordinate convention (highest-value cleanup)
+- Conventions are mixed: Point(x, y) is x-first, but Direction(y, x, icon) is
+  y-first, and the DIRS/DIRS_8 tuples are (dy, dx). crown() compensates with a
+  reversed-name unpack (``for b, a in ...``). Pick ONE convention (row, col OR
+  x, y) and make Point, Direction and the DIRS tuples all agree.
+
+Performance
+- Point is a pydantic dataclass -- the hottest object here and ~5x slower than
+  needed. Make it a NamedTuple or @dataclass(frozen=True, slots=True) and drop
+  the manual __hash__.
+- Grid.__post_init__ eagerly builds the ``values`` reverse index on every
+  construction (incl. transpose/intermediate grids) even when unused. Make it a
+  lazy functools.cached_property.
+- from_input stores every cell including background ``.``; consider a sparse
+  option or a cells_where(ch) helper so callers stop re-filtering.
+
+API / cleanup
+- has_4_in_row() contains puzzle-specific debug (the ``"********"`` check and a
+  commented input()) that does not belong in a shared util.
+- Inconsistent receiver: display() uses self.grid, but display_param() and
+  has_4_in_row() take an external grid arg. Standardise.
+- ``length`` reads as a cell count; ``width`` is clearer for columns. height and
+  length also duplicate information already in ``grid`` and can drift -- derive
+  or validate them.
+- Direction.right()/left() are 4-branch if-chains that raise a bare Exception and
+  ignore the diagonal directions; replace with a rotation table.
+- Point.from_dir/crown return Any / use the reversed unpack; tighten the types
+  and names.
+"""
+
 from collections import defaultdict
 from typing import Any, Optional
 
@@ -115,7 +161,7 @@ class Cursor:
         # self.pos.y + self.dir.y + self.dir.left().y)
 
     def __hash__(self) -> int:
-        return hash((self.pos.__hash__, self.dir.__hash__))
+        return hash((self.pos, self.dir))
 
     def serialize(self) -> str:
         return f"{self.pos.x},{self.pos.y},{self.dir.icon}"
